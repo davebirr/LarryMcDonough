@@ -10,6 +10,7 @@ This repository contains scripts and documentation for unlocking Seagate Self-En
 - **`unlock_seagate_drive.bat`** - Batch script for Windows (simple alternative)
 
 ### Documentation
+- **`Tool_Sources_and_Downloads.md`** - Where to find the actual SED management tools
 - **`Quick_Setup_Guide.md`** - Simple guide for your client to get started quickly
 - **`Seagate_SED_Unlock_Procedures.md`** - Comprehensive documentation with troubleshooting
 - **`Auto_Unlock_Service_Examples.md`** - Advanced examples for automatic unlocking
@@ -54,7 +55,10 @@ sudo ./unlock_seagate_drive.sh --interactive
 ## Prerequisites
 
 - Seagate Self-Encrypting Drive (SED)
-- Seagate TCGstoreAPI tools with sed_cli
+- SED management tools (see `Tool_Sources_and_Downloads.md` for current options):
+  - **Seagate Secure** (current official tool)
+  - **Sedutil/msed** (open source alternative)  
+  - **TCGstoreAPI** (legacy, if available)
 - Administrator/root privileges
 - Drive unlock password
 

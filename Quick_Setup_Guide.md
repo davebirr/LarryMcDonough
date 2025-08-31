@@ -6,14 +6,39 @@ This is a simplified guide for your client to quickly set up and use the Seagate
 
 1. **Seagate Self-Encrypting Drive** (the locked drive)
 2. **Computer with administrator access**
-3. **Seagate TCGstoreAPI tools** (download from Seagate's website)
+3. **SED Management Tools** (see options below)
 4. **Drive unlock password**
 
-## Step 1: Install Seagate Tools
+### ⚠️ Important for Large Drives (>2.2TB)
+If your Seagate drive is larger than 2.2TB:
+- **Modern PC (2011+)**: Should work fine with UEFI BIOS
+- **Older PC (Pre-2011)**: May only see 2.2TB of capacity
+- **Windows XP**: Cannot use drives >2.2TB properly (shows ~800GB)
+- **Solution**: Use UEFI BIOS and GPT partitioning for full capacity
 
-1. Download TCGstoreAPI from [Seagate's website](https://www.seagate.com)
-2. Extract/install the tools
-3. Make sure `sed_cli.exe` is accessible (add to PATH or note the location)
+## Step 1: Install SED Management Tools
+
+### Option A: Seagate TCGstorageAPI (Official) ⭐ BEST
+1. Go to [Seagate's GitHub](https://github.com/Seagate/TCGstorageAPI)
+2. Clone or download the repository
+3. Follow build instructions (requires Python 3.x)
+4. Use `python3 sed_cli.py` instead of `sed_cli.exe` in commands
+
+### Option B: Sedutil (Open Source) ⭐ EASIEST
+1. Download from [GitHub](https://github.com/Drive-Trust-Alliance/sedutil)
+2. Extract the Windows version (msed)
+3. Use `msed.exe` instead of `sed_cli.exe` in commands
+
+### Option C: Seagate Secure (If Available)
+1. Go to [Seagate Support](https://www.seagate.com/support/downloads/)
+2. Search for "Seagate Secure" or your specific drive model
+3. Download and install Seagate Secure
+4. Use `SeagateSecure.exe` instead of `sed_cli.exe` in commands
+
+### Option D: Legacy TCGstoreAPI (If Available)
+1. Check Seagate support for legacy software downloads
+2. May be available for specific older drive models
+3. Extract/install and ensure `sed_cli.exe` is accessible
 
 ## Step 2: Download Scripts
 
@@ -69,8 +94,9 @@ After running the script, you should see:
 ## Troubleshooting
 
 ### "sed_cli not found"
-- Make sure TCGstoreAPI is installed
-- Try using full path: `C:\SeagateTools\sed_cli.exe`
+- Make sure SED management tools are installed
+- Try using full path: `C:\SeagateTools\sed_cli.exe` or `C:\msed\msed.exe`
+- For Seagate Secure, use `SeagateSecure.exe` instead
 
 ### "Access Denied"
 - Make sure you're running as Administrator
@@ -79,6 +105,11 @@ After running the script, you should see:
 ### "Invalid Password"
 - Double-check your password
 - Make sure there are no extra spaces
+
+### "Drive shows wrong size"
+- **Large drives (>2.2TB)**: Check if your system supports UEFI and GPT
+- **Windows XP**: Cannot properly handle drives larger than 2.2TB
+- **Legacy BIOS**: May need to use multiple partitions or upgrade to UEFI
 
 ### "Drive Not Found"
 - Check the drive connection
